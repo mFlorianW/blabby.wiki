@@ -1,4 +1,4 @@
-**[[Home]]**
+**[[Blabby]]**
 
 **[[Architecture]]**
 - [Domain language](Architecture#domain-language)
