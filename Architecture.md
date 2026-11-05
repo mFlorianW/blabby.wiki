@@ -142,6 +142,7 @@ The Provider plugin that presents each UPnP MediaServer on the network as a Sour
 to `UPnPAV::ServiceProvider` discoveries; `MediaServerSource` maps Paths to ContentDirectory `Browse` calls and
 `MediaServerObject`s to `Multimedia::Item`s. It is installed into the provider directory and loaded at runtime by
 `ProviderLoader` — new kinds of Sources (e.g. a USB stick) are added as further plugins without touching the shell.
+See [[Tutorial: Writing a Provider|Tutorial-Writing-a-Provider]].
 
 ### shell — the `blabby` application
 
