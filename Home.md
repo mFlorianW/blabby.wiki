@@ -1,1 +1,7 @@
-Welcome to the blabby wiki!
+Welcome to the Blabby wiki. Blabby is a controller for UPnP speakers on the local network: browse media offered by
+Sources and play it on a Renderer, typically from a Raspberry Pi with a touch display.
+
+- [[Architecture]] — modules, dependencies, runtime flows and testing
+- [[Architecture Decision Records]] — why things are the way they are
+- [Glossary (`CONTEXT.md`)](https://github.com/mFlorianW/blabby/blob/main/CONTEXT.md)
+- [API documentation (Doxygen)](https://mflorianw.github.io/blabby)

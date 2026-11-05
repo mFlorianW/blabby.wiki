@@ -1,0 +1,12 @@
+**[[Home]]**
+
+**[[Architecture]]**
+- [Domain language](Architecture#domain-language)
+- [Building blocks](Architecture#building-blocks)
+- [Runtime view](Architecture#runtime-view)
+- [Testing](Architecture#testing)
+
+**[[Architecture Decision Records]]**
+- [0001 Paged browsing](ADR-0001-Paged-Source-Browsing-Without-Cache)
+- [0002 Playing screen](ADR-0002-Playing-Screen-Reflects-The-Renderer)
+- [0003 Queue advancing](ADR-0003-Blabby-Advances-The-Queue)
