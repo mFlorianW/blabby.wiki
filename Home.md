@@ -20,9 +20,9 @@
 </p>
 
 <p align="center">
-  <a href="Architecture"><b>Architecture</b></a> ·
-  <a href="Architecture-Decision-Records"><b>Decisions</b></a> ·
-  <a href="Tutorial-Writing-a-Provider"><b>Write a Provider</b></a> ·
+  <a href="https://github.com/mFlorianW/blabby/wiki/Architecture"><b>Architecture</b></a> ·
+  <a href="https://github.com/mFlorianW/blabby/wiki/Architecture-Decision-Records"><b>Decisions</b></a> ·
+  <a href="https://github.com/mFlorianW/blabby/wiki/Tutorial-Writing-a-Provider"><b>Write a Provider</b></a> ·
   <a href="https://mflorianw.github.io/blabby"><b>API docs</b></a> ·
   <a href="https://github.com/mFlorianW/blabby/blob/main/CONTEXT.md"><b>Glossary</b></a>
 </p>
