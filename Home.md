@@ -1,7 +1,7 @@
 <p align="center">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/wiki/mFlorianW/blabby/images/logo-dark.svg">
-    <img src="https://raw.githubusercontent.com/wiki/mFlorianW/blabby/images/logo-light.svg" alt="Blabby" width="120">
+    <img src="https://raw.githubusercontent.com/wiki/mFlorianW/blabby/images/logo-light.svg" alt="Blabby" width="240">
   </picture>
 </p>
 
