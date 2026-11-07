@@ -20,4 +20,4 @@ most Renderers only get a single URI and reject them, so stepping between tracks
 
 ---
 
-_Mirrored from [`docs/adr/0002-playing-screen-reflects-the-renderer.md`](https://github.com/mFlorianW/blabby/blob/main/docs/adr/0002-playing-screen-reflects-the-renderer.md). The file in the repository is authoritative. Back to [[Architecture Decision Records]]._
+_Back to [[Architecture Decision Records]]._

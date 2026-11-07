@@ -19,4 +19,4 @@ navigating by Path.
 
 ---
 
-_Mirrored from [`docs/adr/0001-paged-source-browsing-without-cache.md`](https://github.com/mFlorianW/blabby/blob/main/docs/adr/0001-paged-source-browsing-without-cache.md). The file in the repository is authoritative. Back to [[Architecture Decision Records]]._
+_Back to [[Architecture Decision Records]]._

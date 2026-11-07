@@ -1,8 +1,7 @@
 Architecture Decision Records (ADRs) capture decisions that shaped Blabby and are hard to see from the code alone: what
 was decided, which options were considered, and what consequences were accepted.
 
-The ADRs live in the repository under [`docs/adr/`](https://github.com/mFlorianW/blabby/tree/main/docs/adr); the
-pages here mirror them. The terms they use (Source, Container, Renderer, Queue, Current Entry, …) are defined in the
+The ADRs live here in the wiki, which is the only place they are kept and maintained. The terms they use (Source, Container, Renderer, Queue, Current Entry, …) are defined in the
 [glossary](https://github.com/mFlorianW/blabby/blob/main/CONTEXT.md), see also [Architecture → Domain language](Architecture#domain-language).
 
 | # | Decision | Area |
@@ -10,6 +9,8 @@ pages here mirror them. The terms they use (Source, Container, Renderer, Queue, 
 | [0001](ADR-0001-Paged-Source-Browsing-Without-Cache) | Source browsing is paged and re-fetched, not cached | Browsing media |
 | [0002](ADR-0002-Playing-Screen-Reflects-The-Renderer) | The Playing screen reflects the Renderer; previous and next belong to Blabby's Queue | Playing media |
 | [0003](ADR-0003-Blabby-Advances-The-Queue) | Blabby advances the Queue itself, one Playable at a time | Queue |
+| [0004](ADR-0004-Looked-Up-Artwork-Is-Cached-On-Disk) | Looked-up Artwork is cached on disk | Artwork |
+| [0005](ADR-0005-Providers-Describe-Their-Settings-Declaratively) | Providers describe their settings declaratively | Settings |
 
 ## Summary
 
@@ -48,12 +49,42 @@ its Current Track is still the Current Entry, and the last known position was cl
 - **Rejected:** pre-load with `SetNextAVTransportURI` (only on some Renderers); pre-load where supported and advance
   otherwise (two code paths from the start).
 - **Accepted consequences:** a short gap between Playables; the Queue only advances while Blabby runs; a stop on the
-  device means stop; a stream without duration never finishes on its own. Pre-loading can be added later.
+  device means stop; a stream without duration never finishes on its own; a Playable the Renderer refuses is skipped.
+  Pre-loading can be added later.
 - **In the code:** `Multimedia::Queue` (end detection within 3 s of the duration, matched by URI),
   `Shell::QueueModel`.
 
+### [[ADR 0004: Looked-up Artwork is cached on disk|ADR 0004 Looked Up Artwork Is Cached On Disk]]
+
+When a Source supplies no Artwork for an album, Blabby looks it up on MusicBrainz and the Cover Art Archive and keeps
+the images on disk across restarts, because the lookup is slow, rate-limited to one request per second, depends on a
+third party, and an album's Artwork practically never changes.
+
+- **Rejected:** no cache (every restart and scroll repeats rate-limited lookups); in-memory cache only (every restart
+  starts the slow lookups over).
+- **Accepted consequences:** images are scaled down before writing; "no Artwork found" is only remembered while
+  Blabby runs; the cache is capped at about 100 MB and evicts the least recently shown Artwork, tracked by file
+  modification time.
+- **In the code:** `Artwork::OnlineLookup`, `Artwork::DiskCache`, `Artwork::MusicBrainzService`.
+
+### [[ADR 0005: Providers describe their settings declaratively|ADR 0005 Providers Describe Their Settings Declaratively]]
+
+A Provider describes its settings as a typed list (switch, choice, number, text, action) that the shell draws with
+its own controls. Providers ship no QML, so every settings page looks the same, plugins don't depend on the shell's
+QML components, and settings can be tested without a UI.
+
+- **Rejected:** plugin-supplied QML (couples every plugin to the shell's styling); declarative with a QML escape hatch
+  (deferred until a real Provider needs it).
+- **In the code:** `Multimedia::ProviderSetting`, `Multimedia::Provider::settings` / `setSettingValue` /
+  `triggerAction`, `Shell::SettingsModel`.
+
 ## Writing a new ADR
 
-Add a Markdown file `docs/adr/NNNN-short-slug.md` in the repository with the decision as its title and first
-paragraph, followed by `## Considered Options` and `## Consequences`. Use the glossary terms from `CONTEXT.md`. Then
-add a mirror page and a row in the table above.
+1. Add a page `ADR-NNNN-Title-Case-Slug`, using the next free number. Its title is
+   `# ADR NNNN: <the decision>`, its first paragraph states the decision and why, followed by `## Considered Options`
+   and, where useful, `## Consequences`. End it with `_Back to [[Architecture Decision Records]]._`
+2. Add a row to the table above and a short summary below it.
+3. Add the page to the sidebar (`_Sidebar.md`).
+
+Use the glossary terms from `CONTEXT.md`. To change a decision, edit its page; to replace it, add a new ADR and mark
+the old one as `Superseded by ADR NNNN` at the top.
